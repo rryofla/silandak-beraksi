@@ -8,6 +8,7 @@ use App\Models\Kecamatan;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +16,13 @@ class DatabaseSeeder extends Seeder
     {
         // 1. BERSIHKAN DATA LAMA (Agar tidak duplikat saat di-seed ulang)
         // Kita disable foreign key check dulu biar tidak error saat truncate
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        // DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        Schema::disableForeignKeyConstraints();
         User::truncate();
         Desa::truncate();
         Kecamatan::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
+        // DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         // 2. BUAT KECAMATAN SUNGAI LOBAN
         $kecamatan = Kecamatan::create([
@@ -64,7 +67,7 @@ class DatabaseSeeder extends Seeder
             User::create([
                 'nama' => 'Operator Desa ' . $namaDesa,
                 'username' => $usernameDesa, // Username sesuai nama desa
-                'password' => Hash::make('desa123'), // Password sama semua biar mudah
+                'password' => Hash::make('123'), // Password sama semua biar mudah
                 'level' => 'desa',
                 'desa_id' => $desa->id,
                 'kecamatan_id' => $kecamatan->id,
@@ -75,7 +78,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'nama' => 'Admin Kec. Sungai Loban',
             'username' => 'admin',
-            'password' => Hash::make('2026'),
+            'password' => Hash::make('123'),
             'level' => 'kecamatan',
             'kecamatan_id' => $kecamatan->id,
             'desa_id' => null, // Admin tidak terikat desa

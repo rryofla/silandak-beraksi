@@ -98,16 +98,16 @@
         Swal.fire({
             title: 'Verifikasi Semua Data?',
             text: "Anda akan menyetujui {{ count($laporan) }} laporan sekaligus.",
-            icon: 'question', // Ikon diubah jadi question biar lebih halus
+            icon: 'question',
             showCancelButton: true,
-            confirmButtonColor: '#16a34a', // Hijau
-            cancelButtonColor: '#6b7280',
+            buttonsStyling: false, // MATIKAN STYLE BAWAAN SWAL
             confirmButtonText: 'Ya, Setujui Semua!',
             cancelButtonText: 'Batal',
             customClass: {
                 popup: 'rounded-2xl font-poppins',
-                confirmButton: 'rounded-xl font-bold px-6',
-                cancelButton: 'rounded-xl font-bold px-6'
+                // BERIKAN FULL CLASS TAILWIND DI SINI
+                confirmButton: 'bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-6 rounded-xl mx-2 shadow-sm transition-colors',
+                cancelButton: 'bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 px-6 rounded-xl mx-2 border border-gray-200 transition-colors'
             }
         }).then((result) => {
             if (result.isConfirmed) {
@@ -127,14 +127,14 @@
             html: `Verifikasi data atas nama: <br><b class="text-lg text-blue-600">${namaWarga}</b>`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonColor: '#2563eb', // Biru
-            cancelButtonColor: '#6b7280',
+            buttonsStyling: false, // MATIKAN STYLE BAWAAN SWAL
             confirmButtonText: 'Ya, Setujui!',
             cancelButtonText: 'Batal',
             customClass: {
                 popup: 'rounded-2xl font-poppins',
-                confirmButton: 'rounded-xl font-bold px-6',
-                cancelButton: 'rounded-xl font-bold px-6'
+                // BERIKAN FULL CLASS TAILWIND DI SINI
+                confirmButton: 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-xl mx-2 shadow-sm transition-colors',
+                cancelButton: 'bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 px-6 rounded-xl mx-2 border border-gray-200 transition-colors'
             }
         }).then((result) => {
             if (result.isConfirmed) {
